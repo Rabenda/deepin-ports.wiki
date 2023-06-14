@@ -98,3 +98,59 @@ $apt_upgrade = 1;
 #$dpkg_source = 'dpkg-source';
 #$dpkg_source_opts = [ '-b' ];
 ```
+
+# 创建构建环境
+
+部分环境假设 schroot 视情况修改
+测试构建的软件包是 bc - https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
+
+## deepin-port-stage1
+
+### riscv64
+
+```bash
+# 假设 schroot 环境叫 beige-riscv64-port-stage1-sbuild
+sudo sbuild-createchroot \
+	--arch=riscv64 \
+	--chroot-mode=schroot \
+	--chroot-suffix=-port-stage1-sbuild \
+	--merged-usr \
+	--keyring='' \
+	--no-deb-src \
+	--include=ca-certificates,apt-transport-https,eatmydata \
+	--extra-repository="deb [trusted=yes] https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage2/ beige main" \
+	--extra-repository="deb [trusted=yes] https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage1/ beige main" \
+	beige /srv/chroot/beige-riscv64-port-stage1-sbuild \
+	https://mirror.iscas.ac.cn/deepin-riscv/deepin-port-stage1/
+
+# 清理部分环境不正确的位置
+sudo sed -i 's/deb http/deb [trusted=yes] http/g' /srv/chroot/beige-riscv64-port-stage1-sbuild/etc/apt/sources.list
+sudo rm -rf /srv/chroot/beige-riscv64-port-stage1-sbuild/var/lib/apt/lists/*
+echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/beige-riscv64-port-stage1-sbuild-*
+
+# 测试环境正确性
+sbuild -d beige --arch=riscv64 -c beige-riscv64-port-stage1-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
+```
+
+### loong64
+
+```bash
+sudo sbuild-createchroot \
+	--arch=loong64 \
+	--chroot-mode=schroot \
+	--chroot-suffix=-port-stage1-sbuild \
+	--merged-usr \
+	--keyring='' \
+	--no-deb-src \
+	--include=ca-certificates, apt-transport-https,eatmydata \
+	beige /srv/chroot/beige-loong64-port-stage1-sbuild \
+	https://mirror.iscas.ac.cn/deepin-riscv/deepin-port-stage1/
+
+# 清理部分环境不正确的位置
+sudo sed -i 's/deb http/deb [trusted=yes] http/g' /srv/chroot/beige-loong64-port-stage1-sbuild/etc/apt/sources.list
+sudo rm -rf /srv/chroot/beige-loong64-port-stage1-sbuild/var/lib/apt/lists/*
+echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/beige-loong64-port-stage1-sbuild-*
+
+# 测试环境正确性
+sbuild -d beige --arch=loong64 -c beige-loong64-port-stage1-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
+```
