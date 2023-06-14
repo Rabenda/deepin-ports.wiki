@@ -223,3 +223,41 @@ echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/beige-riscv6
 # 测试环境正确性
 sbuild -d beige --arch=riscv64 -c beige-riscv64-stage1-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
 ```
+
+# 打包命令相关
+
+```bash
+# 基本命令
+sbuild -d beige --arch=riscv64 -c <package-env> <package.dsc>
+
+# package-env 可选项
+beige-riscv64-stage1-sbuild # deepin-stage1
+beige-riscv64-stage2-sbuild # deepin-stage2
+beige-riscv64-port-stage1-sbuild # deepin-port-stage1 这个一般用不到 是一个loong/riscv并源的实验项目
+
+# package.dsc
+bc_1.07.1-3.dsc # 当前目录有的软件dsc
+https://deb.debian.org/debian/pool/main/b/bc/bc_1.07.1-3.dsc # 互联网上有的 会进行优先下载 然后在打包
+
+# 例子 打包bc
+sbuild -d beige --arch=riscv64 -c beige-riscv64-stage1-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
+```
+
+打包完成目录会存留以下内容
+
+```
+-rw-r--r--  1 deepin deepin  93276 May  1 19:36 bc-dbgsym_1.07.1-3_riscv64.deb
+-rw-r--r--  1 deepin deepin  23384 May  1 19:36 bc_1.07.1-3.debian.tar.xz
+-rw-r--r--  1 deepin deepin    999 May  1 19:36 bc_1.07.1-3.dsc
+-rw-r--r--  1 deepin deepin   3471 May  1 19:34 bc_1.07.1-3_riscv64-2023-05-01T11:33:57Z.build
+-rw-r--r--  1 deepin deepin  74050 May  1 19:36 bc_1.07.1-3_riscv64-2023-05-01T11:34:25Z.build
+lrwxrwxrwx  1 deepin deepin     46 May  1 19:34 bc_1.07.1-3_riscv64.build -> bc_1.07.1-3_riscv64-2023-05-01T11:34:25Z.build
+-rw-r--r--  1 deepin deepin   6058 May  1 19:36 bc_1.07.1-3_riscv64.buildinfo
+-rw-r--r--  1 deepin deepin   2997 May  1 19:36 bc_1.07.1-3_riscv64.changes
+-rw-r--r--  1 deepin deepin 106160 May  1 19:36 bc_1.07.1-3_riscv64.deb
+-rw-r--r--  1 deepin deepin 419850 May  1 19:36 bc_1.07.1.orig.tar.gz
+-rw-r--r--  1 deepin deepin  65236 May  1 19:36 dc-dbgsym_1.07.1-3_riscv64.deb
+-rw-r--r--  1 deepin deepin  69912 May  1 19:36 dc_1.07.1-3_riscv64.deb
+
+```
+打包日志都会保存一个带时间戳的日志 默认build会指向最新打包日志
