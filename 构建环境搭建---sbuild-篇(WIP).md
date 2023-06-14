@@ -165,13 +165,14 @@ deepin-stage2 只有 riscv64
 sudo sbuild-createchroot \
 	--arch=riscv64 \
 	--chroot-mode=schroot \
-	--chroot-suffix=-port-stage1-sbuild \
+	--chroot-suffix=-stage2-sbuild \
 	--merged-usr \
 	--keyring='' \
 	--no-deb-src \
 	--include=ca-certificates,apt-transport-https,eatmydata \
-	--extra-repository="deb [trusted=yes] https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage2/ beige main" \
 	--extra-repository="deb [trusted=yes] https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage1/ beige main" \
-	beige /srv/chroot/beige-riscv64-port-stage1-sbuild \
-	https://mirror.iscas.ac.cn/deepin-riscv/deepin-port-stage1/
+	beige /srv/chroot/beige-riscv64-stage2-sbuild \
+	https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage2/
+
+
 ```
