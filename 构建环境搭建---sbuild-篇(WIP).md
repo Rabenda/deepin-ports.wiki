@@ -171,6 +171,7 @@ sbuild -d beige --arch=loong64 -c beige-loong64-port-stage1-sbuild https://opent
 ## deepin-stage2
 
 deepin-stage2 只有 riscv64
+相关obs: https://build.tarsier-infra.com/project/show/home:revy:deepin-riscv-stage2
 
 ### riscv64
 
@@ -195,3 +196,5 @@ echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/beige-riscv6
 # 测试环境正确性
 sbuild -d beige --arch=riscv64 -c beige-riscv64-stage2-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
 ```
+
+## deepin-stage1
