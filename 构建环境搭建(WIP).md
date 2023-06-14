@@ -25,3 +25,14 @@ deb https://security.debian.org/debian-security bookworm-security main contrib n
 # deb-src https://security.debian.org/debian-security bookworm-security main contrib non-free non-free-firmware
 ```
 
+## 安装基本软件
+
+```bash
+sudo apt update
+sudo apt install -y \
+	sbuild build ca-certificates apt-transport-https devscripts mmdebstrap debootstrap
+
+# 非native环境请安装
+sudo apt install -y qemu-system-misc qemu-user-static binfmt-support
+```
+
