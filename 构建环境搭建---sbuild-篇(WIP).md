@@ -99,6 +99,19 @@ $apt_upgrade = 1;
 #$dpkg_source_opts = [ '-b' ];
 ```
 
+## 基本环境设置
+
+```bash
+# 创建 beige 软连接
+sudo ln -s /usr/share/debootstrap/scripts/sid /usr/share/debootstrap/scripts/beige
+
+# loongarch64 archname 修正
+sudo sed -i 's/loongarch64/loong64/' /usr/share/debootstrap/functions
+# loongarch64 mmdebstrap workaround
+sudo cp -v /usr/lib/arch-test/riscv64 /usr/lib/arch-test/loong64
+sudo sed -i "/riscv64  => 'riscv64',/aloong64  => 'loongarch64'," /usr/bin/mmdebstrap
+```
+
 # 创建构建环境
 
 部分环境假设 schroot 视情况修改
