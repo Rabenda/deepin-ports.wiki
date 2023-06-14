@@ -174,5 +174,11 @@ sudo sbuild-createchroot \
 	beige /srv/chroot/beige-riscv64-stage2-sbuild \
 	https://mirror.iscas.ac.cn/deepin-riscv/deepin-stage2/
 
+# 清理部分环境不正确的位置
+sudo sed -i 's/deb http/deb [trusted=yes] http/g' /srv/chroot/beige-riscv64-stage2-sbuild/etc/apt/sources.list
+sudo rm -rf /srv/chroot/beige-riscv64-stage2-sbuild/var/lib/apt/lists/*
+echo "command-prefix=eatmydata" | sudo tee -a /etc/schroot/chroot.d/beige-riscv64-stage2-sbuild-*
 
+# 测试环境正确性
+sbuild -d beige --arch=riscv64 -c beige-riscv64-stage2-sbuild https://opentuna.cn/debian/pool/main/b/bc/bc_1.07.1-3.dsc
 ```
